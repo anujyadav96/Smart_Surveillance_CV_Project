@@ -1,0 +1,77 @@
+{
+  "model_name": "Passive Aggressive",
+  "model_version": "v20261202-084451",
+  "trained_at": "2026-12-02T08:44:51.908715+00:00",
+  "dataset": "welfake",
+  "n_samples": 63120,
+  "n_train": 50496,
+  "n_test": 12624,
+  "seed": 42,
+  "metrics": {
+    "accuracy": 0.9569074778200254,
+    "precision": 0.956736200079005,
+    "recall": 0.9562869126386231,
+    "f1": 0.9565052423948129,
+    "confusion_matrix": [
+      [
+        5433,
+        288
+      ],
+      [
+        256,
+        6647
+      ]
+    ],
+    "classification_report": {
+      "Fake": {
+        "precision": 0.9550008788890842,
+        "recall": 0.9496591504981646,
+        "f1-score": 0.9523225241016652,
+        "support": 5721.0
+      },
+      "Real": {
+        "precision": 0.9584715212689258,
+        "recall": 0.9629146747790815,
+        "f1-score": 0.9606879606879607,
+        "support": 6903.0
+      },
+      "accuracy": 0.9569074778200254,
+      "macro avg": {
+        "precision": 0.956736200079005,
+        "recall": 0.9562869126386231,
+        "f1-score": 0.9565052423948129,
+        "support": 12624.0
+      },
+      "weighted avg": {
+        "precision": 0.9568986802474528,
+        "recall": 0.9569074778200254,
+        "f1-score": 0.9568968752388007,
+        "support": 12624.0
+      }
+    }
+  },
+  "all_models": {
+    "Logistic Regression": {
+      "accuracy": 0.9488276299112801,
+      "precision": 0.9486310219943457,
+      "recall": 0.9480757437260241,
+      "f1": 0.9483435995768017
+    },
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.874287072243346,
+      "precision": 0.8728212576896788,
+      "recall": 0.8747839660845269,
+      "f1": 0.873545088004543
+    },
+    "Passive Aggressive": {
+      "accuracy": 0.9569074778200254,
+      "precision": 0.956736200079005,
+      "recall": 0.9562869126386231,
+      "f1": 0.9565052423948129
+    }
+  },
+  "label_map": {
+    "0": "Fake",
+    "1": "Real"
+  }
+}

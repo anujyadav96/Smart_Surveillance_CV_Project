@@ -1,0 +1,5 @@
+-r backend/requirements.txt
+pytest>=8,<9
+httpx
+mongomock
+matplotlib

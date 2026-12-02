@@ -1,0 +1,20 @@
+fastapi
+uvicorn[standard]
+pydantic[email]
+pydantic-settings
+python-multipart
+pymongo
+PyJWT
+bcrypt
+requests
+beautifulsoup4
+pytesseract
+Pillow
+reportlab
+vaderSentiment
+# ML runtime (same libraries used for training)
+scikit-learn>=1.3,<1.10
+pandas
+numpy
+nltk
+joblib

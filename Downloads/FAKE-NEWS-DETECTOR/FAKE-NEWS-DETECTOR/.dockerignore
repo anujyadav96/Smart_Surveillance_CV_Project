@@ -1,0 +1,6 @@
+frontend
+tests
+venv
+.git
+**/__pycache__
+ml_model/dataset

@@ -1,0 +1,18 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Secrets
+.env
+# Node
+node_modules/
+dist/
+# Datasets are large; download them from Kaggle
+ml_model/dataset/*.csv
+ml_model/models/confusion_matrix.png
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

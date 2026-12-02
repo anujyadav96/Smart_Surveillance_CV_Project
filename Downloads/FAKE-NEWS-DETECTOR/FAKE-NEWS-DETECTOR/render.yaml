@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: fake-news-detector-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false      # your Vercel URL, e.g. https://fake-news-detector.vercel.app
+      - key: FRONTEND_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: GOOGLE_FACTCHECK_API_KEY
+        sync: false

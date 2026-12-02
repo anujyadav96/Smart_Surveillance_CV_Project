@@ -1,0 +1,8 @@
+streamlit>=1.50,<2
+scikit-learn>=1.3,<1.10
+pandas
+numpy
+nltk
+joblib
+requests
+beautifulsoup4

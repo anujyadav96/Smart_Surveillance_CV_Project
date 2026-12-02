@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-blue: #3b82f6;
+  --color-brand-violet: #7c5cff;
+  --color-brand-cyan: #22d3ee;
+  --color-verdict-real: #10b981;
+  --color-verdict-fake: #ef4444;
+  --color-verdict-warn: #f59e0b;
+}
+
+:root {
+  --bg: #f1f4fb;
+  --surface: rgb(255 255 255 / 0.8);
+  --surface-solid: #ffffff;
+  --border: rgb(15 23 42 / 0.1);
+  --text: #0f172a;
+  --muted: #475569;
+  --nav-bg: rgb(255 255 255 / 0.75);
+  --input-bg: rgb(255 255 255 / 0.9);
+  --glow-1: rgb(124 92 255 / 0.16);
+  --glow-2: rgb(34 211 238 / 0.14);
+  --accent: #0e7490;
+  --real: #047857;
+  --fake: #b91c1c;
+  --warn: #b45309;
+}
+
+.dark {
+  --bg: #050a1c;
+  --surface: rgb(255 255 255 / 0.05);
+  --surface-solid: #0b1330;
+  --border: rgb(255 255 255 / 0.1);
+  --text: #f8fafc;
+  --muted: #9aa8c2;
+  --nav-bg: rgb(5 10 28 / 0.72);
+  --input-bg: rgb(2 6 20 / 0.55);
+  --glow-1: rgb(91 80 255 / 0.3);
+  --glow-2: rgb(37 99 235 / 0.28);
+  --accent: #22d3ee;
+  --real: #34d399;
+  --fake: #f87171;
+  --warn: #fbbf24;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 12% -5%, var(--glow-1), transparent),
+    radial-gradient(ellipse 55% 45% at 95% 8%, var(--glow-2), transparent);
+  background-attachment: fixed;
+  transition: background-color .3s, color .3s;
+}
+
+:focus-visible { outline: 2px solid var(--color-brand-cyan); outline-offset: 2px; }
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgb(2 6 23 / 0.18);
+}
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+.text-real { color: var(--real); }
+.text-fake { color: var(--fake); }
+.text-warn { color: var(--warn); }
+.divider { border-color: var(--border); }
+
+.field {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  color: var(--text);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field::placeholder { color: var(--muted); opacity: .75; }
+.field:focus { outline: none; border-color: var(--color-brand-cyan); box-shadow: 0 0 0 3px rgb(34 211 238 / .2); }
+.field[aria-invalid="true"] { border-color: var(--color-verdict-fake); }
+
+.btn-primary, .btn-outline, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .7rem 1.4rem; border-radius: .75rem; font-weight: 700; font-size: .95rem;
+  cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s, opacity .2s;
+}
+.btn-primary { color: #04121a; background: linear-gradient(135deg, var(--color-brand-cyan), var(--color-brand-blue)); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgb(34 211 238 / .35); }
+.btn-outline { color: var(--accent); border: 1px solid var(--accent); background: transparent; }
+.btn-outline:hover:not(:disabled) { background: rgb(34 211 238 / .1); }
+.btn-ghost { color: var(--muted); background: var(--surface); border: 1px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { color: var(--text); }
+.btn-danger { color: var(--fake); border: 1px solid var(--fake); background: transparent; border-radius: .6rem; padding: .35rem .8rem; font-weight: 600; font-size: .85rem; cursor: pointer; }
+.btn-danger:hover { background: rgb(239 68 68 / .12); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+.skeleton {
+  border-radius: .6rem;
+  background: linear-gradient(90deg, var(--surface) 25%, rgb(148 163 184 / .22) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.scan-line { animation: scan 1.8s ease-in-out infinite; }
+@keyframes scan { 0%,100% { top: 8%; } 50% { top: 88%; } }
+
+.hide-scrollbar { scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
